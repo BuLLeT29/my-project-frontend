@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #050505;
+  color: #F5F5F0;
+  font-family: 'Manrope', sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.App {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: -0.02em;
+  color: #F5F5F0;
+}
+
+.font-heading {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.bg-noise {
+  position: relative;
+}
+
+.bg-noise::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' /%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-mint {
+  box-shadow: 0 0 20px rgba(152, 255, 152, 0.2);
+}
+
+.glow-coral {
+  box-shadow: 0 0 20px rgba(255, 127, 80, 0.2);
+}
+
+.glass-nav {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(245, 245, 240, 0.1);
+}
+
+.book-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+}
+
+.book-card img {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.book-card:hover img {
+  transform: scale(1.05);
+  filter: saturate(1.2);
+}
+
+.btn-mint {
+  background-color: #98FF98;
+  color: #050505;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-mint:hover {
+  background-color: #7FE67F;
+  transform: translateY(-2px);
+}
+
+.btn-coral {
+  background-color: #FF7F50;
+  color: #050505;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-coral:hover {
+  background-color: #FF6347;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1px solid rgba(245, 245, 240, 0.2);
+  color: #F5F5F0;
+  background: transparent;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-outline:hover {
+  border-color: #98FF98;
+  color: #98FF98;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, rgba(152, 255, 152, 0.05) 0%, rgba(255, 127, 80, 0.05) 100%);
+}
+
+.text-muted {
+  color: #A1A1AA;
+}
+
+.surface {
+  background-color: #1A1A1A;
+}
+
+.border-custom {
+  border-color: #333333;
+}
+
+input, textarea, select {
+  background: rgba(245, 245, 240, 0.05);
+  border: 1px solid rgba(245, 245, 240, 0.2);
+  color: #F5F5F0;
+  transition: border-color 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #98FF98;
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hide Emergent watermark for production deployment */
+[class*="emergent"], [id*="emergent"], [data-emergent], 
+a[href*="emergent.sh"], img[alt*="Emergent"], 
+div:has(> a[href*="emergent"]) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
